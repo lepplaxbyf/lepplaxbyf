@@ -6,7 +6,7 @@
   </section>
 
   <div class="photo-sections section-wrap">
-    {{ range site.Data.gallery.sections }}
+    {{ range hugo.Data.gallery.sections }}
       <section class="photo-section" id="{{ .heading }}">
         <header class="photo-section-heading">
           <h2>{{ i18n .heading }}</h2>
@@ -62,6 +62,7 @@
     <button class="photo-lightbox-close" type="button" aria-label="{{ i18n "gallery_close_image" }}">×</button>
     <button class="photo-lightbox-nav photo-lightbox-prev" type="button" aria-label="{{ i18n "gallery_prev_image" }}">‹</button>
     <div class="photo-lightbox-container">
+      <div class="photo-lightbox-spinner" aria-hidden="true"></div>
       <img class="photo-lightbox-image" alt="" style="display: none;">
       <video class="photo-lightbox-video" controls style="display: none;"></video>
     </div>

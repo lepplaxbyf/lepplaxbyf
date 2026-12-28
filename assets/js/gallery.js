@@ -35,20 +35,42 @@
   });
 
   let current = 0;
+  let loadToken = 0;
+  lightboxImage.style.transition = "opacity 150ms ease";
 
   const show = (index) => {
     current = (index + mediaItems.length) % mediaItems.length;
     const item = mediaItems[current];
+    const token = ++loadToken;
     lightboxVideo.pause();
 
     if (item.type === "image") {
-      lightboxImage.style.display = "block";
       lightboxVideo.style.display = "none";
       lightboxVideo.removeAttribute("src");
-      lightboxImage.src = item.src;
+      lightboxImage.style.display = "block";
+      lightboxImage.style.opacity = "0";
+      lightboxImage.removeAttribute("src");
       lightboxImage.alt = item.alt;
+      dialog.classList.add("is-loading");
+
+      const reveal = () => {
+        if (token !== loadToken) return;
+        dialog.classList.remove("is-loading");
+        lightboxImage.style.opacity = "1";
+      };
+
+      lightboxImage.onload = reveal;
+      lightboxImage.onerror = reveal;
+      lightboxImage.src = item.src;
+
+      if (lightboxImage.complete && lightboxImage.naturalWidth > 0) {
+        reveal();
+      }
     } else if (item.type === "video") {
+      dialog.classList.remove("is-loading");
       lightboxImage.style.display = "none";
+      lightboxImage.style.opacity = "0";
+      lightboxImage.removeAttribute("src");
       lightboxVideo.style.display = "block";
       lightboxVideo.src = item.src;
       if (videoAutoplay) lightboxVideo.play();
@@ -86,6 +108,10 @@
 
   closeButton.addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => {
+    loadToken++;
+    dialog.classList.remove("is-loading");
+    lightboxImage.style.opacity = "0";
+    lightboxImage.removeAttribute("src");
     lightboxVideo.pause();
     lightboxVideo.removeAttribute("src");
   });

@@ -57,6 +57,7 @@ heading = "gallery_surroundings"
 alt = "gallery_surroundings_alt"
 media = [
   { type = "image", file = "lepplax-samlingshus.jpg" },
+  { type = "image", file = "omgivningvigselpagarden.png" },
   { type = "image", file = "omgivninggarden.jpg" },
   { type = "image", file = "omgivninglepplaxskylt.jpg" },
 ]
